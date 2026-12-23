@@ -1,6 +1,6 @@
 # Findings
 
-Everything I measured or ruled out along the way, so nobody has to repeat it. All of it comes from one RG DDS. The panel measurements were made on firmware V1.5.25 and the performance figures were repeated on V1.6.27.
+Everything I measured or ruled out along the way, so nobody has to repeat it. All of it comes from one RG DDS. The panel measurements were made on firmware V1.5.25 and the performance figures were repeated on V1.6.27. This page is about ghosting. What I found out about the colours is in [colour.md](colour.md).
 
 ## The hardware
 

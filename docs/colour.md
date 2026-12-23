@@ -24,6 +24,19 @@ I put known colours on screen, read back what the compositor sent to the display
 
 Bold means it hit the limit and got cut off. When several shades of red all come out as 255 the detail between them has gone, which is the blown-out look.
 
+### What the percentage means
+
+It's how far each colour sits from a grey of the same brightness. At 100% it's left where it is, at 125% it's pushed a quarter further away from grey, and at 150% it's pushed half as far again. 0% would be black and white.
+
+```
+grey   = 0.213 x red + 0.715 x green + 0.072 x blue
+output = grey + strength x (colour - grey)      (for red, green and blue in turn)
+```
+
+Take the skin tone. It reaches this step as 216, 174, 144, which has a grey of about 181. Red is 35 above that, so 125% makes it 181 + 1.25 x 35, about 225. At 150% it's 234.
+
+That also explains the clipping. The further a colour already is from grey, the bigger the push, so the strongest colours hit the limit first.
+
 **Natural isn't the accurate one.** The firmware describes the panel as a wide-gamut Display P3 screen, so Android tones ordinary colours down before the boost is added. With no boost they end up softer than the game asked for. At 125% the two roughly cancel out, which is why Balanced is the one to try first.
 
 Greys don't move at any strength, so this doesn't change brightness or white balance.
@@ -50,9 +63,22 @@ adb shell settings put system display_color_mode 0
 
 That's the same as Natural. Use `1` to go back. Balanced needs the module, because the firmware has nothing in between.
 
+## How it fits with the Settings menu
+
+The tile and the settings under **Settings > Display** do different jobs, so you can use both. I checked by reading the colour matrix back with Balanced on, alongside Cool, Night Light and both of Android's colour modes.
+
+| Setting | What it does | With the Colour tile |
+|---|---|---|
+| Colors & contrast > "saturation" > Default | No tint | Nothing to combine |
+| Colors & contrast > "saturation" > Manual | Unlocks the wheel and the Standard, Warm and Cool options | The tint goes on top of the strength you picked |
+| Night Light | Takes out blue and some green in the evening | Goes on top as well |
+| Android's own colour mode (not in the menu) | 150% or 100% saturation | The tile wins, unless it's on Anbernic |
+
+Colour and Overdrive are separate too. Colour carries on working with Overdrive switched off, and both are remembered after a restart.
+
 ## If white looks yellow or blue
 
-That's white balance, and this doesn't touch it. The built-in options do, and they work alongside the Colour tile: **Settings > Display > Colors & contrast**, choose **Manual**, then **Cool** or **Warm**. Cool takes about 10% off red and 5% off green. Warm takes about 10% off blue and 5% off green. The colour wheel gives you finer control.
+That's white balance, and the tile doesn't touch it. The built-in tint does: **Settings > Display > Colors & contrast**, choose **Manual**, then **Cool** or **Warm**. Cool takes about 10% off red and 5% off green. Warm takes about 10% off blue and 5% off green. The colour wheel gives you finer control.
 
 ## What I don't know
 

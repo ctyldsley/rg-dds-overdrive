@@ -40,7 +40,9 @@ Android's Boosted colour mode normally adds 10% saturation. Anbernic changed it 
 | Balanced | 125% | 225, 172, 135 |
 | Natural | 100% | 216, 174, 144 |
 
-It costs nothing to run, because the display hardware does the work. Colours stay as Anbernic set them until you tap the tile.
+The percentage is how far colours are pushed away from grey, so 100% leaves them alone. It costs nothing to run, because the display hardware does the work. Colours stay as Anbernic set them until you tap the tile.
+
+It works alongside Night Light and the tint options in **Settings > Display > Colors & contrast**, and with Overdrive on or off.
 
 This undoes a boost, it isn't a calibration. I've got no way of measuring what the panel really shows. [docs/colour.md](docs/colour.md) has the full table, why Balanced is the closest, and a one-line fix for people who don't want to root.
 
@@ -145,6 +147,8 @@ A bigger jump, like a new Android version, could still break the hook in ways th
 Short version: SurfaceFlinger draws each finished frame with OpenGL. The module preloads a small library into it that watches for the moment a display's frame is complete, compares it with the previous frame, and rewrites it in place with each changing pixel pushed a little past its target. The panel's slow response then lands on the right value sooner.
 
 If a corrected frame is the last one before the screen goes still, the library asks for one more frame so the overshoot never stays on screen.
+
+Colour is simpler. Android already has a saturation control that the firmware sets to 150% at boot. The module sends it your number instead, and sends it again if the firmware changes it back.
 
 The longer version, including the parts that were awkward, is in [docs/how-it-works.md](docs/how-it-works.md).
 

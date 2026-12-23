@@ -104,7 +104,7 @@ Swipe down twice from the top of the screen for Quick Settings.
 - *Balanced* is close to the colours the game asked for. Try this one first if the screen looks too much.
 - *Natural* is softer again.
 
-Colour starts on *Anbernic*, so nothing changes until you tap it. There's more on what each one does in [docs/colour.md](docs/colour.md).
+Colour starts on *Anbernic*, so nothing changes until you tap it. You can still use Night Light and the Warm and Cool options in Settings at the same time. There's more on what each one does in [docs/colour.md](docs/colour.md).
 
 If a tile says "Allow in Magisk", open Magisk, tap **Superuser** and switch on **DDS Display**.
 
