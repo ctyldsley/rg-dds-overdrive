@@ -32,19 +32,20 @@ Both screens get the same table. I measured it on the top screen and haven't fil
 
 ## What the colour tile does
 
-Android's Boosted colour mode normally adds 10% saturation. Anbernic changed it to 50%, and there's nothing in the Display settings to turn it down (the option labelled "saturation" only changes the tint). The **Colour** tile steps through three strengths:
+Android's Boosted colour mode normally adds 10% saturation. Anbernic changed it to 50%, and there's nothing in the Display settings to turn it down (the option labelled "saturation" only changes the tint). The **Colour** tile steps through four strengths:
 
 | | Strength | A skin tone of 224, 172, 140 becomes |
 |---|---|---|
 | Anbernic (as shipped) | 150% | 234, 171, 126 |
 | Balanced | 125% | 225, 172, 135 |
+| Mild | 110% | 220, 173, 140 |
 | Natural | 100% | 216, 174, 144 |
 
 The percentage is how far colours are pushed away from grey, so 100% leaves them alone. It costs nothing to run, because the display hardware does the work. Colours stay as Anbernic set them until you tap the tile.
 
 It works alongside Night Light and the tint options in **Settings > Display > Colors & contrast**, and with Overdrive on or off.
 
-This undoes a boost, it isn't a calibration. I've got no way of measuring what the panel really shows. [docs/colour.md](docs/colour.md) has the full table, why I'd start with Balanced, and a one-line fix for people who don't want to root.
+This undoes a boost, it isn't a calibration. I've got no way of measuring what the panel really shows. [docs/colour.md](docs/colour.md) has the full table, how to choose between Balanced and Mild, and a one-line fix for people who don't want to root.
 
 ## What overdrive costs
 
@@ -73,7 +74,7 @@ You need an RG DDS on firmware **V1.5.25** or **V1.6.27**, and a computer.
 
 **Already rooted with Magisk?** The module and the tile app are inside the setup zip:
 
-1. In Magisk go to **Modules > Install from storage**, pick `rg-dds-overdrive-v0.3.0.zip` and restart.
+1. In Magisk go to **Modules > Install from storage**, pick `rg-dds-overdrive-v0.3.1.zip` and restart.
 2. Install `ddsod-tile.apk`, then edit your Quick Settings and add **Overdrive** and **Colour**.
 3. In Magisk tap **Superuser**, then **+**, and tick **DDS Display**. Magisk doesn't ask by itself any more, so the tiles can't do anything until you've done this.
 

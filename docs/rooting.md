@@ -96,8 +96,8 @@ Magisk 31.1 doesn't pop up to ask for permission any more. You switch each thing
 Download the setup zip from the [latest release](https://github.com/ctyldsley/rg-dds-overdrive/releases/latest). The module and the tile app are both inside it. Then:
 
 ```
-adb push rg-dds-overdrive-v0.3.0.zip /data/local/tmp/
-adb shell su -c "magisk --install-module /data/local/tmp/rg-dds-overdrive-v0.3.0.zip"
+adb push rg-dds-overdrive-v0.3.1.zip /data/local/tmp/
+adb shell su -c "magisk --install-module /data/local/tmp/rg-dds-overdrive-v0.3.1.zip"
 adb install ddsod-tile.apk
 adb shell cmd statusbar add-tile io.github.ctyldsley.ddsod/.ColourTile
 adb shell cmd statusbar add-tile io.github.ctyldsley.ddsod/.OdTile

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.1
+
+- The Colour tile has a fourth step, **Mild** (110%), between Balanced and Natural. It's the same boost standard Android uses.
+- [docs/colour.md](docs/colour.md) now explains what the percentages mean, how the tile works with the Settings menu and how to choose a strength. The old version was too sure that Balanced was the accurate one.
+- Overdrive hasn't changed.
+
 ## v0.3.0
 
 - Tested on firmware V1.6.27, including the update itself from a rooted V1.5.25. The module and its settings carried over.

@@ -7,8 +7,8 @@ import android.service.quicksettings.TileService;
 public class ColourTile extends TileService {
     private static final String SAT = "persist.ddsod.saturation";
     // 0 leaves the firmware's own setting alone (1.5x saturation on the DDS as it ships).
-    private static final int[] VALUE = {0, 125, 100};
-    private static final String[] NAME = {"Anbernic", "Balanced", "Natural"};
+    private static final int[] VALUE = {0, 125, 110, 100};
+    private static final String[] NAME = {"Anbernic", "Balanced", "Mild", "Natural"};
 
     private static int current() {
         String v = Root.run("getprop", SAT);

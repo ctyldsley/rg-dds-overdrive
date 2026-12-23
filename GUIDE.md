@@ -98,11 +98,12 @@ Swipe down twice from the top of the screen for Quick Settings.
 
 **Overdrive** switches the ghosting fix on and off. It works straight away.
 
-**Colour** steps through three strengths each time you tap it:
+**Colour** steps through four strengths each time you tap it:
 
 - *Anbernic* is how the DDS ships, with colours pushed 50% past normal.
-- *Balanced* takes half of that push away. It's my best guess at the right amount, so try this one first if the screen looks too much.
-- *Natural* is softer again.
+- *Balanced* takes half of that push away. Try this one first if the screen looks too much.
+- *Mild* leaves a small boost, the same 10% that standard Android uses. Try it if Balanced is still too strong.
+- *Natural* has no boost at all, and can look a bit flat.
 
 Colour starts on *Anbernic*, so nothing changes until you tap it. You can still use Night Light and the Warm and Cool options in Settings at the same time. There's more on what each one does in [docs/colour.md](docs/colour.md).
 

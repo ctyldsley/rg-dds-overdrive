@@ -12,15 +12,15 @@ There's no menu for it either. **Settings > Display > Colors & contrast** has a 
 
 I put known colours on screen, read back what the compositor sent to the display, and applied the exact colour matrix Android reported at each strength. This is what the panel is asked to show:
 
-| Colour in the game | Anbernic (150%) | Balanced (125%) | Natural (100%) |
-|---|---|---|---|
-| Skin tone 224, 172, 140 | 234, 171, 126 | 225, 172, 135 | 216, 174, 144 |
-| Muted red 192, 64, 64 | 219, 62, 56 | 199, 68, 63 | 178, 73, 69 |
-| Muted green 64, 192, 64 | 73, 202, 43 | 88, 195, 63 | 103, 189, 83 |
-| Muted blue 64, 64, 192 | 60, 60, 241 | 62, 62, 213 | 64, 64, 185 |
-| Strong red 230, 40, 40 | **255**, 45, 32 | 241, 53, 42 | 211, 61, 52 |
-| Yellow 255, 200, 60 | **255**, 202, 32 | **255**, 202, 60 | 246, 202, 89 |
-| Grey 128, 128, 128 | 128, 128, 128 | 128, 128, 128 | 128, 128, 128 |
+| Colour in the game | Anbernic (150%) | Balanced (125%) | Mild (110%) | Natural (100%) |
+|---|---|---|---|---|
+| Skin tone 224, 172, 140 | 234, 171, 126 | 225, 172, 135 | 220, 173, 140 | 216, 174, 144 |
+| Muted red 192, 64, 64 | 219, 62, 56 | 199, 68, 63 | 186, 71, 66 | 178, 73, 69 |
+| Muted green 64, 192, 64 | 73, 202, 43 | 88, 195, 63 | 97, 192, 75 | 103, 189, 83 |
+| Muted blue 64, 64, 192 | 60, 60, 241 | 62, 62, 213 | 63, 63, 196 | 64, 64, 185 |
+| Strong red 230, 40, 40 | **255**, 45, 32 | 241, 53, 42 | 223, 58, 48 | 211, 61, 52 |
+| Yellow 255, 200, 60 | **255**, 202, 32 | **255**, 202, 60 | 250, 202, 78 | 246, 202, 89 |
+| Grey 128, 128, 128 | 128, 128, 128 | 128, 128, 128 | 128, 128, 128 | 128, 128, 128 |
 
 Bold means it hit the limit and got cut off. When several shades of red all come out as 255 the detail between them has gone, which is the blown-out look.
 
@@ -37,9 +37,9 @@ Take the skin tone. It reaches this step as 216, 174, 144, which has a grey of a
 
 That also explains the clipping. The further a colour already is from grey, the bigger the push, so the strongest colours hit the limit first.
 
-### Why Balanced is the one to try first
+### Which one to pick
 
-It's a best guess, and it depends on something I can't measure.
+Start with Balanced or Mild. Which is closer depends on something I can't measure.
 
 The firmware tells Android that the panel is a wide-gamut Display P3 screen, so Android tones ordinary colours down to suit before any boost is added. If the panel really is that wide, Natural is the accurate setting. If it's an ordinary panel, Natural comes out a bit dull and needs some of the boost back.
 
@@ -47,14 +47,14 @@ I don't think it's that wide. The firmware's own definition of this panel doesn'
 
 So I worked out how far each setting would be from the colours a game asked for, for four kinds of panel. It's an average over 120 colours, and a difference of about 2 is just noticeable:
 
-| If the panel is really | Natural | Balanced | Anbernic | Best strength |
-|---|---|---|---|---|
-| Display P3, as the firmware says | 0.0 | 3.3 | 5.7 | 100% |
-| Halfway between the two | 1.1 | 2.2 | 4.4 | 107% |
-| An ordinary sRGB panel | 2.3 | 1.6 | 3.3 | 116% |
-| Narrower than sRGB | 4.6 | 3.4 | 3.5 | 135% |
+| If the panel is really | Natural | Mild | Balanced | Anbernic | Best strength |
+|---|---|---|---|---|---|
+| Display P3, as the firmware says | 0.0 | 1.4 | 3.3 | 5.7 | 100% |
+| Halfway between the two | 1.1 | 0.7 | 2.2 | 4.4 | 107% |
+| An ordinary sRGB panel | 2.3 | 1.4 | 1.6 | 3.3 | 116% |
+| Narrower than sRGB | 4.6 | 4.0 | 3.4 | 3.5 | 135% |
 
-Balanced is never far out in any of them, which is why I'd start there. If you want a little less, 115 is a good number to try.
+Of those two, Mild comes out closer unless the panel is a narrow one, and then it's Balanced. On an ordinary panel there's almost nothing between them, so go with whichever you prefer the look of. Mild is also the same 10% that standard Android uses for its Boosted mode.
 
 You can check by eye. Put the same photo on the DDS and on a phone set to its natural or standard colour mode, at about the same brightness, and see which strength matches best.
 
