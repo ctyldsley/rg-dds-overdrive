@@ -1,14 +1,17 @@
-# RG DDS Overdrive
+# RG DDS display fixes
 
-The Anbernic RG DDS has slow screens. Anything that moves leaves a trail of ghost copies behind it, on both panels, and there's no setting on the device that fixes it.
+Two things let the Anbernic RG DDS's screens down. Anything that moves leaves a trail of ghost copies behind it, and the colours are pushed so hard that bright reds and yellows lose their detail.
 
-This is a system-wide fix - a Magisk module that adds LCD overdrive inside Android's own compositor. It works in every app and every emulator, there are no per-game shaders to set up, and it doesn't add a frame of input lag.
+This fixes the first one and gives you control over the second, everywhere on the device. It's a Magisk module that works inside Android's own compositor, so it covers every app and emulator with no per-game shaders to set up, and it doesn't add a frame of input lag.
 
-On my unit, grey-to-grey transitions went from 24-40 ms down to 8-13 ms. One refresh at 60 Hz is 16.7 ms, so those transitions now finish inside a single frame instead of smearing across two or three.
+- **Overdrive** for the ghosting. On my unit, grey-to-grey transitions went from 24-40 ms down to 8-13 ms. One refresh at 60 Hz is 16.7 ms, so they now finish inside a single frame instead of smearing across two or three.
+- **Colour strength** for the oversaturation. The firmware boosts colours by 50%, and a tile lets you turn that down.
 
-It needs root, and so far it's been tested on one device running firmware V1.5.25. Treat it as early work - the measurements are good, but I'd like more people to try it and report back.
+**New to this? Start with the [step-by-step guide](GUIDE.md).** It assumes no experience with rooting or `adb`, and a setup tool for Windows does most of the work. It also covers [what to do when a firmware update comes out](GUIDE.md#when-a-firmware-update-comes-out).
 
-## What it does to the screen
+It needs root. It's been tested on one device, on firmware V1.5.25 and V1.6.27. Treat it as early work - the measurements are good, but I'd like more people to try it and report back.
+
+## What overdrive does
 
 | Transition | Stock | With overdrive |
 |---|---|---|
@@ -27,9 +30,23 @@ One limit worth knowing about: **black to white and white to black don't improve
 
 Both screens get the same table. I measured it on the top screen and haven't filmed the bottom one yet, so the bottom panel's numbers are an assumption for now.
 
-## What it costs
+## What the colour tile does
 
-Rough estimates, measured on one device. The GPU and frame figures are from v0.2. The power figures are from v0.1 and I haven't repeated them - the GPU load came out the same, so I'd expect the power to as well. Good enough to tell you whether to worry, which I don't think you need to.
+Android's Boosted colour mode normally adds 10% saturation. Anbernic changed it to 50%, and there's nothing in the Display settings to turn it down (the option labelled "saturation" only changes the tint). The **Colour** tile steps through three strengths:
+
+| | Strength | A skin tone of 224, 172, 140 becomes |
+|---|---|---|
+| Anbernic (as shipped) | 150% | 234, 171, 126 |
+| Balanced | 125% | 225, 172, 135 |
+| Natural | 100% | 216, 174, 144 |
+
+It costs nothing to run, because the display hardware does the work. Colours stay as Anbernic set them until you tap the tile.
+
+This undoes a boost, it isn't a calibration. I've got no way of measuring what the panel really shows. [docs/colour.md](docs/colour.md) has the full table, why Balanced is the closest, and a one-line fix for people who don't want to root.
+
+## What overdrive costs
+
+Rough estimates, measured on one device. The GPU and frame figures are from v0.2, and v0.3.0 on V1.6.27 came out about the same (2% and 8% GPU, no frames missed). The power figures are from v0.1 and I haven't repeated them - the GPU load hasn't changed, so I'd expect the power not to have either. Good enough to tell you whether to worry, which I don't think you need to.
 
 | | Overdrive off | Overdrive on |
 |---|---|---|
@@ -44,37 +61,29 @@ Rough estimates, measured on one device. The GPU and frame figures are from v0.2
 
 What I haven't tested yet is a heavy emulator (PS2, Switch) that's already using most of the GPU. The cost should stay small at this resolution, but that's a prediction. The tile below makes it easy to compare for yourself.
 
-## Before you start
+## Install
 
-- An Anbernic RG DDS on firmware **V1.5.25**. That's the only version I've tested. The module installs and switches on the same way on any other firmware, and the installer tells you if yours isn't the tested one.
-- **Root with Magisk.** The bootloader on my unit came unlocked from the factory, which makes this fairly painless - see [docs/rooting.md](docs/rooting.md).
-- A computer with `adb` is handy but not essential once you're rooted.
+You need an RG DDS on firmware **V1.5.25** or **V1.6.27**, and a computer.
+
+**On Windows, follow the [step-by-step guide](GUIDE.md).** Download **RG-DDS-Setup** from [Releases](https://github.com/ctyldsley/rg-dds-overdrive/releases/latest), extract it, plug the DDS in and double-click it. It roots the device, installs the module and adds the tiles. It only ever flashes one partition, and it refuses any image that doesn't match the checksum listed for your firmware.
+
+**On Mac or Linux, or by hand,** follow [docs/rooting.md](docs/rooting.md).
+
+**Already rooted with Magisk?** The module and the tile app are inside the setup zip:
+
+1. In Magisk go to **Modules > Install from storage**, pick `rg-dds-overdrive-v0.3.0.zip` and restart.
+2. Install `ddsod-tile.apk`, then edit your Quick Settings and add **Overdrive** and **Colour**.
+3. In Magisk tap **Superuser**, then **+**, and tick **DDS Display**. Magisk doesn't ask by itself any more, so the tiles can't do anything until you've done this.
+
+Other firmware isn't blocked by the module itself. The installer tells you if yours hasn't been tested.
 
 This replaces the launcher for Android's compositor (SurfaceFlinger), which is about as central as system software gets. It has a watchdog that backs itself out if the compositor won't start, and I've tested that it works, but you're modifying your device at your own risk.
 
-## Install
-
-1. Root the device with Magisk if you haven't already ([guide](docs/rooting.md)).
-2. Download `rg-dds-overdrive-v0.2.3.zip` and `ddsod-tile.apk` from [Releases](https://github.com/ctyldsley/rg-dds-overdrive/releases/latest).
-3. In the Magisk app go to Modules > Install from storage, pick the zip, then reboot.
-4. Install `ddsod-tile.apk`, edit your Quick Settings and add the **Overdrive** tile.
-5. Tap the tile. Magisk should ask whether to give it root the first time - allow it.
-
-Or from a computer:
-
-```
-adb push rg-dds-overdrive-v0.2.3.zip /data/local/tmp/
-adb shell su -c "magisk --install-module /data/local/tmp/rg-dds-overdrive-v0.2.3.zip"
-adb reboot
-adb install ddsod-tile.apk
-adb shell cmd statusbar add-tile io.github.ctyldsley.ddsod/.OdTile
-```
-
-Nothing of Anbernic's is in the download. The installer copies your own firmware's compositor into the module on the device, and refreshes that copy at boot if the firmware changes.
+Nothing of Anbernic's is in the download. The setup tool fetches the stock image it needs from [bestoko/RG-DDS-Root](https://github.com/bestoko/RG-DDS-Root), and checks it against the checksum in Anbernic's own update. The module copies your own firmware's compositor on the device, and refreshes that copy at boot if the firmware changes.
 
 ## Using it
 
-The **Overdrive** tile switches it on and off. It takes effect within half a second and doesn't need a reboot. Off means the display goes back to its normal path, so there's no GPU or battery cost while it's off.
+The **Overdrive** tile switches it on and off. It takes effect within half a second and doesn't need a reboot. Off means the display goes back to its normal path, so there's no GPU or battery cost while it's off. The **Colour** tile steps through the three strengths above.
 
 Everything is controlled by system properties, if you'd rather use a terminal (`su -c setprop <name> <value>`):
 
@@ -83,6 +92,7 @@ Everything is controlled by system properties, if you'd rather use a terminal (`
 | `persist.ddsod.mode` | `0` hook not loaded (applies at next boot), `1` loaded but off, `2` logging only, `3` overdrive on | `3` |
 | `persist.ddsod.rise` | Strength of the correction for pixels getting brighter, as a percentage of the measured table | `100` |
 | `persist.ddsod.fall` | The same for pixels getting darker | `115` |
+| `persist.ddsod.saturation` | Colour strength as a percentage, 50 to 200. `0` leaves it to the firmware | `0` |
 | `persist.ddsod.split` | `1` corrects only half of each screen, for side-by-side comparisons | `0` |
 | `persist.ddsod.stats` | `1` logs frame statistics once a second (`logcat -s ddsod`) | `0` |
 
@@ -110,17 +120,17 @@ If you do calibrate a unit, please share the table. Two or three from different 
 
 ## Firmware updates
 
-**A firmware update removes root, and overdrive stops until you root again.** That part is safe - without Magisk nothing loads the module, and the device boots as stock.
+**Put the stock image back before you update, or the update fails.** Anbernic's updates check that `init_boot` is untouched, and rooting changes it. The [guide](GUIDE.md#when-a-firmware-update-comes-out) has the steps, and the setup tool does the fiddly part.
 
-**Only V1.5.25 has been tested.** I haven't seen an Anbernic update for this device yet, so I don't know whether one will install over a rooted device, or whether the hook will still work afterwards. What happens once you've rooted again:
+I've been through it once, from a rooted V1.5.25 to V1.6.27:
 
-- The module copies the new firmware's compositor by itself at boot, so it isn't left running an old one.
-- Overdrive keeps whatever setting it had. If it was on, it's on. You don't need to reinstall the module or download a new version - it stays on the device through the update and comes back when root does.
-- If the compositor won't start with the hook, the watchdog backs it out (see below).
+- With root still in place the update stopped with "Upgrade failed". Nothing was harmed.
+- With the stock `init_boot` back it installed normally, and removed root as expected.
+- After rooting again, the module was already running with its old settings. I didn't have to reinstall it. It had copied the new firmware's compositor by itself.
 
-A small update on the same Android version will probably be fine. A jump to a new Android version could break the hook in ways the watchdog can't see, such as a picture that boots but looks wrong. If that happens, switch it off with the tile and please open an issue. If the screen is too broken to reach the tile, `adb shell su -c "setprop persist.ddsod.mode 0"` and a reboot stops the hook loading, and flashing the stock `init_boot` removes root and the module with it.
+A bigger jump, like a new Android version, could still break the hook in ways the watchdog can't see, such as a picture that boots but looks wrong. If that happens, switch it off with the tile and please open an issue. If the screen is too broken to reach the tile, `adb shell su -c "setprop persist.ddsod.mode 0"` and a reboot stops the hook loading, and putting the stock `init_boot` back removes root and the module with it.
 
-**Root again with the new firmware's own `init_boot`.** Never flash the patched image from the old firmware onto the new one. The steps are in [docs/rooting.md](docs/rooting.md).
+**Root again with the new firmware's own `init_boot`.** Never flash the patched image from the old firmware onto the new one.
 
 ## If something goes wrong
 
@@ -128,7 +138,7 @@ A small update on the same Android version will probably be fine. A jump to a ne
 - **Stop the hook loading at all:** `su -c setprop persist.ddsod.mode 0` and reboot.
 - **Compositor won't start:** the module's watchdog handles this by itself. If the compositor crashes three times it switches the hook off, and if the compositor isn't running at all it disables the whole module and reboots. I tested the second case by deliberately breaking the install - the device was back up on the stock compositor in about 90 seconds.
 - **Remove it:** delete the module in the Magisk app and reboot. From a computer, `adb shell su -c "touch /data/adb/modules/ddsod/remove"` and reboot does the same.
-- **Unroot:** flash the stock `init_boot` back ([rooting guide](docs/rooting.md#going-back-to-stock)).
+- **Unroot:** run the setup tool and choose `2`, or flash the stock `init_boot` back [by hand](docs/rooting.md#going-back-to-stock).
 
 ## How it works
 
@@ -148,10 +158,12 @@ Both panels are fixed at 60 Hz, and the panel controller has no overdrive featur
 
 - Heavy emulators (PS2, Switch) sharing the GPU with the correction.
 - The bottom screen on camera, and whether it wants its own table.
-- Colours. The table was measured with greys and is applied to red, green and blue separately.
+- Overdrive on colours. The table was measured with greys and is applied to red, green and blue separately.
+- The panel's real colours. Nobody has put a colorimeter on one yet, as far as I know.
+- The setup tool on any PC but mine.
 - Battery life measured over a full discharge, not estimated.
 - DRM-protected video. The module forces the compositor to draw everything on the GPU, and protected video may not like that. If a streaming app shows a black picture, switch the tile off.
-- Other firmware versions and custom ROMs such as GammaOS.
+- Firmware other than V1.5.25 and V1.6.27, and custom ROMs such as GammaOS.
 - More than one device.
 
 If you try any of these, please open an issue with what you found - working or not.
@@ -163,18 +175,20 @@ You need the Android NDK (I used r27c) and Python 3 for the module, plus a JDK a
 ```
 NDK=/path/to/android-ndk-r27c ./build.sh
 ANDROID_HOME=/path/to/Android/Sdk ./tile/build.sh
+./tools/package.sh
 ```
 
-Both write to `out/`. They run in Git Bash on Windows and should run as they are on Linux and macOS, though Windows is the only one I've built on.
+The last one makes the setup zip. They all write to `out/`. They run in Git Bash on Windows and should run as they are on Linux and macOS, though Windows is the only one I've built on.
 
 | Path | What's in it |
 |---|---|
 | `src/` | The hook library (`ddsod.c`, `repaint.c`) and the launcher that loads it (`wrapper.c`) |
 | `module/` | Magisk module scripts: installer, boot script, watchdog |
-| `tile/` | The Quick Settings tile app |
+| `tile/` | The Quick Settings tiles |
+| `setup/` | The Windows setup tool, and the list of firmware it supports |
 | `test-pattern/` | Test patterns for filming, tuning and calibrating |
-| `tools/` | Scripts for calibrating the overdrive table, measuring response from video, and reading and patching the device tree |
-| `docs/` | Rooting guide, how it works, and everything I measured |
+| `tools/` | Scripts for calibrating the overdrive table, measuring response from video, getting `init_boot` out of an update, and reading and patching the device tree |
+| `docs/` | Rooting by hand, colour, how it works, and everything I measured |
 
 ## Contributing
 

@@ -18,7 +18,7 @@ B=build; OUT=../out
 mkdir -p $B/res $B/classes $B/dex $OUT
 "$BUILD_TOOLS/aapt2" compile --dir res -o $B/res.zip
 "$BUILD_TOOLS/aapt2" link -o $B/unsigned.apk -I "$JAR" --manifest AndroidManifest.xml $B/res.zip
-javac -source 11 -target 11 -Xlint:-options -cp "$JAR" -d $B/classes src/io/github/ctyldsley/ddsod/OdTile.java
+javac -source 11 -target 11 -Xlint:-options -cp "$JAR" -d $B/classes src/io/github/ctyldsley/ddsod/*.java
 "$(tool d8)" --lib "$JAR" --min-api 29 --output $B/dex $(find $B/classes -name '*.class')
 (cd $B/dex && jar uf ../unsigned.apk classes.dex)
 "$BUILD_TOOLS/zipalign" -f 4 $B/unsigned.apk $B/aligned.apk

@@ -11,7 +11,7 @@ cd "$(dirname "$0")"
 HOST=$(ls "$NDK/toolchains/llvm/prebuilt" | head -1)
 CC="$NDK/toolchains/llvm/prebuilt/$HOST/bin/clang"
 [ -x "$CC.exe" ] && CC="$CC.exe"
-F="--target=aarch64-linux-android34 -O2 -Wall -Wextra -fvisibility=hidden -fPIC"
+F="--target=aarch64-linux-android34 -O2 -Wall -Wextra -fvisibility=hidden -fPIC $EXTRA"
 
 mkdir -p out
 "$CC" $F -shared -o out/libddsod.so src/ddsod.c src/repaint.c -lEGL -lGLESv3 -llog -ldl -Wl,-z,max-page-size=16384

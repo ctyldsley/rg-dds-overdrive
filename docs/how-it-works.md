@@ -76,11 +76,17 @@ The boot script also sets `debug.sf.disable_client_composition_cache=1`, so a co
 
 The helper thread checks `persist.ddsod.mode` twice a second, which is how the Quick Settings tile works without a reboot even when nothing on screen is moving.
 
+## Colour strength
+
+The Colour tile is a much simpler thing. SurfaceFlinger already has a saturation control (debug transaction 1022), and the firmware uses it at boot to apply its 50% boost. The helper thread sends the same request with the user's number, and sends it again if the firmware changes the value.
+
+SurfaceFlinger turns that into a colour matrix and hands it to the display hardware. The frame the library sees is the same at every strength - I read it back to check - so the matrix is applied after overdrive and the two don't get in each other's way. The numbers are in [colour.md](colour.md).
+
 ## Safety
 
 - If the compositor crashes three times in the first couple of minutes after boot, the watchdog sets the mode to 0, so the hook isn't loaded on the next start.
 - If the compositor isn't running at all for about 40 seconds, the watchdog disables the whole module and reboots.
-- The installer refuses to run on anything that isn't an RG DDS, and leaves overdrive off on firmware it hasn't been tested with.
+- The installer refuses to run on anything that isn't an RG DDS, and tells you if your firmware isn't one it's been tested with.
 - A wrong-sized or missing table file is ignored and the built-in table is used.
 - The library only touches buffers that are exactly 720x1200 or 720x960, and only on the first graphics context it sees.
 

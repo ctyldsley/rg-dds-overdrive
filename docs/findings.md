@@ -1,6 +1,6 @@
 # Findings
 
-Everything I measured or ruled out along the way, so nobody has to repeat it. All of it comes from one RG DDS on firmware V1.5.25.
+Everything I measured or ruled out along the way, so nobody has to repeat it. All of it comes from one RG DDS. The panel measurements were made on firmware V1.5.25 and the performance figures were repeated on V1.6.27.
 
 ## The hardware
 
@@ -172,6 +172,15 @@ Things I learned doing it:
 | Static home screen, either way | 0% |
 
 The GPU reported a clock of 736 MHz throughout, out of a maximum of 950 MHz.
+
+**On V1.6.27.** The same pattern with v0.3.0 after the firmware update, 10 seconds each way:
+
+| | Overdrive off | Overdrive on |
+|---|---|---|
+| Frames drawn | 605 | 605 |
+| Frames missed | 0 | 0 |
+| GPU busy | 2.0% | 8.0% |
+| Average render time in the compositor | 1.0 ms | 1.6 ms |
 
 **Power.** I couldn't unplug the device while testing, so I measured whole-device power as USB input power minus the power going into the battery, switching overdrive on and off every 15 to 25 seconds on the same content. The differences between each off and on pair were:
 

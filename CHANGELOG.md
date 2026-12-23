@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.0
+
+- Tested on firmware V1.6.27, including the update itself from a rooted V1.5.25. The module and its settings carried over.
+- New: a setup tool for Windows that roots the DDS, installs everything and gets you ready for firmware updates, with a [step-by-step guide](GUIDE.md) for people who've never used `adb`.
+- New: **Colour** tile and `persist.ddsod.saturation`. The firmware boosts colours by 50% and this lets you turn it down. It leaves colours alone until you use it. See [docs/colour.md](docs/colour.md).
+- New: `tools/ota_init_boot.py` rebuilds the stock `init_boot` from an official update, so a new firmware can be supported without waiting for somebody to share the file.
+- Fixed the instructions for giving the tile root. Magisk 31.1 doesn't ask any more, you add the app under Superuser. The tile now says so if it's been refused.
+- The tile app is now called DDS Display.
+
 ## v0.2.3
 
 - A fresh install now switches overdrive on whatever the firmware version, with a note in the installer if it isn't the tested one. Before, it was left off on anything but V1.5.25.

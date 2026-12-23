@@ -1,7 +1,7 @@
 # RG DDS Overdrive - Magisk module installer.
 # Sourced by Magisk's module installer; $MODPATH is where the module is being unpacked.
 
-TESTED_FW="V1.5.25"
+TESTED_FW="V1.5.25 V1.6.27"
 
 [ "$(getprop ro.product.model)" = "RG DDS" ] || abort "! This module is only for the Anbernic RG DDS"
 [ "$ARCH" = "arm64" ] || abort "! Unsupported architecture: $ARCH"
@@ -30,12 +30,13 @@ echo "$FW" > "$MODPATH/firmware"   # post-fs-data.sh logs it if this changes
 if [ -z "$(getprop persist.ddsod.mode)" ]; then
   setprop persist.ddsod.mode 3
   ui_print "- Overdrive will be ON after the reboot"
-  if [ "$FW" != "$TESTED_FW" ]; then
-    ui_print "- Note: firmware $FW has not been tested (only $TESTED_FW has)."
-    ui_print "  If the picture looks wrong, use the off switch below."
-  fi
+  case " $TESTED_FW " in *" $FW "*) ;; *)
+    ui_print "- Note: firmware $FW has not been tested (tested: $TESTED_FW)."
+    ui_print "  If the picture looks wrong, use the off switch below." ;;
+  esac
 else
   ui_print "- Keeping your existing setting (mode $(getprop persist.ddsod.mode))"
 fi
+ui_print "- Colours are left as they are until you pick a strength with the Colour tile"
 ui_print "- Off switch at any time: su -c setprop persist.ddsod.mode 1"
 ui_print "- Reboot to finish"

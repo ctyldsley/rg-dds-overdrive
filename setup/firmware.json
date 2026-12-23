@@ -1,0 +1,21 @@
+{
+  "magisk": {
+    "version": "31.1",
+    "url": "https://github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v31.1.apk",
+    "sha256": "89cefac0a318afa39fb3880c45c87b036c05bc1ebf02a7a715b7f8d7c26ac6e7"
+  },
+  "firmware": {
+    "V1.5.25": {
+      "slot": "_b",
+      "stock_url": "https://raw.githubusercontent.com/bestoko/RG-DDS-Root/2d2b74f34b79a6047369ffd2274aed2d0054f1e6/backup/V1.5.25/init_boot_b.img",
+      "stock_sha256": "bf57edd21590098ac92566250ad2fbdf496bc2d16c27c1d5bc52de01d251478e",
+      "patched_sha256": "755b54a420ee52ecb84fb78c824143a971b17b610f28c43ed90b535c5f9b16b3"
+    },
+    "V1.6.27": {
+      "slot": "",
+      "stock_url": "https://raw.githubusercontent.com/bestoko/RG-DDS-Root/2d2b74f34b79a6047369ffd2274aed2d0054f1e6/backup/V1.6.27/init_boot_a.img",
+      "stock_sha256": "e95868d288e327311b578eaf3e4551c15a9231de86866d6e58333f78621f94cd",
+      "patched_sha256": "3f0439ffb1fdc2752a5d5e2c9f377fb97fcfddb29045aef6fbbf8b12dcf08f92"
+    }
+  }
+}

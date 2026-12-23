@@ -9,3 +9,6 @@ __pycache__/
 *.zip
 *.raw
 *.mp4
+setup/downloads/
+setup/platform-tools/
+setup-log.txt

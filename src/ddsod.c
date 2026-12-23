@@ -13,10 +13,12 @@
 //                      the table as measured is slightly gentle on falls to dark greys)
 // persist.ddsod.split  1 = correct only half of each screen (side-by-side comparison)
 // persist.ddsod.stats  1 = log frame statistics once a second
+// persist.ddsod.saturation  colour strength in percent, see repaint.c (default: leave alone)
 #define _GNU_SOURCE
 #include <dlfcn.h>
 #include <pthread.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -262,6 +264,19 @@ static Disp *ensure_disp(int w, int h) {
     return d;
 }
 
+#ifdef DDSOD_PROBE
+// Developer build only: log what the compositor hands over at the centres of a 4x3 grid.
+static void probe(int w, int h) {
+    char line[400]; int n = 0;
+    for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++) {
+        unsigned char p[4];
+        glReadPixels(w * (2 * r + 1) / 6, h * (2 * c + 1) / 8, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, p);
+        n += snprintf(line + n, sizeof line - n, " %d,%d,%d", p[0], p[1], p[2]);
+    }
+    LOGI("probe %dx%d:%s", w, h, line);
+}
+#endif
+
 void ddsod_request_frame(void); // repaint.c
 void ddsod_start(void);
 void ddsod_repaint_stats(unsigned *sent, unsigned *failed);
@@ -304,6 +319,10 @@ static void overdrive(FboRec *t) {
         r_glBindFramebuffer(GL_READ_FRAMEBUFFER, t->fbo);
         r_glBindFramebuffer(GL_DRAW_FRAMEBUFFER, d->fboC);
         glBlitFramebuffer(0, 0, d->w, d->h, 0, 0, d->w, d->h, GL_COLOR_BUFFER_BIT, GL_NEAREST);
+
+#ifdef DDSOD_PROBE
+        if (d->h == 1200) { r_glBindFramebuffer(GL_READ_FRAMEBUFFER, d->fboC); probe(d->w, d->h); }
+#endif
 
         // Did earlier frames change anything? (non-blocking; results arrive a frame late)
         int q = d->qidx;

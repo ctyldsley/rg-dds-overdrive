@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RG DDS colour check</title>
+<!-- Colour check for the RG DDS. Each row runs from grey to full colour in 12 equal steps.
+     If the display is pushing colours too hard, the last few steps on the right merge into
+     one flat block. Tap the screen to hide the text. Add #probe for the 4x3 grid that
+     tools and developers use to read back exact values. -->
+<style>
+  html,body{margin:0;height:100%;background:#808080;color:#fff;font:15px/1.35 system-ui,sans-serif;overflow:hidden}
+  #rows{position:absolute;inset:0;display:grid;grid-template-rows:repeat(8,1fr)}
+  .row{display:grid;grid-template-columns:repeat(12,1fr)}
+  #note{position:absolute;left:0;right:0;bottom:0;background:#000b;padding:8px 14px;text-align:center}
+  #grid{position:absolute;inset:0;display:none;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+  .probe #rows,.probe #note{display:none}.probe #grid{display:grid}
+</style>
+<div id="rows"></div><div id="grid"></div>
+<div id="note">Count the separate blocks on the right of each row. All 12 should be different. Tap to hide this.</div>
+<script>
+const G=128, rows=document.getElementById('rows');
+// red, green, blue, yellow, orange, skin, sky, then a plain grey ramp
+const ends=[[255,0,0],[0,255,0],[0,0,255],[255,255,0],[255,128,0],[224,160,128],[96,176,255]];
+const css=c=>`rgb(${c.map(v=>Math.round(v)).join(',')})`;
+function row(cells){const r=document.createElement('div');r.className='row';
+  for(const c of cells){const d=document.createElement('div');d.style.background=css(c);r.append(d)}rows.append(r)}
+for(const e of ends) row([...Array(12)].map((_,i)=>e.map(v=>G+(v-G)*(i/11))));
+row([...Array(12)].map((_,i)=>[i,i,i].map(v=>255*v/11)));
+const P=[[255,255,255],[255,0,0],[0,255,0],[0,0,255],[192,64,64],[64,192,64],[64,64,192],[224,172,140],[128,128,128],[230,40,40],[255,200,60],[0,0,0]];
+for(const c of P){const d=document.createElement('div');d.style.background=css(c);document.getElementById('grid').append(d)}
+if(location.hash==='#probe') document.body.className='probe';
+document.body.onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();const n=document.getElementById('note');n.style.display=n.style.display==='none'?'':'none'};
+</script></html>
