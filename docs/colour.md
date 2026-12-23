@@ -37,7 +37,26 @@ Take the skin tone. It reaches this step as 216, 174, 144, which has a grey of a
 
 That also explains the clipping. The further a colour already is from grey, the bigger the push, so the strongest colours hit the limit first.
 
-**Natural isn't the accurate one.** The firmware describes the panel as a wide-gamut Display P3 screen, so Android tones ordinary colours down before the boost is added. With no boost they end up softer than the game asked for. At 125% the two roughly cancel out, which is why Balanced is the one to try first.
+### Why Balanced is the one to try first
+
+It's a best guess, and it depends on something I can't measure.
+
+The firmware tells Android that the panel is a wide-gamut Display P3 screen, so Android tones ordinary colours down to suit before any boost is added. If the panel really is that wide, Natural is the accurate setting. If it's an ordinary panel, Natural comes out a bit dull and needs some of the boost back.
+
+I don't think it's that wide. The firmware's own definition of this panel doesn't give any colour measurements, and the same firmware also calls it an HDR screen when the display hardware reports no HDR support. That looks like a default nobody changed.
+
+So I worked out how far each setting would be from the colours a game asked for, for four kinds of panel. It's an average over 120 colours, and a difference of about 2 is just noticeable:
+
+| If the panel is really | Natural | Balanced | Anbernic | Best strength |
+|---|---|---|---|---|
+| Display P3, as the firmware says | 0.0 | 3.3 | 5.7 | 100% |
+| Halfway between the two | 1.1 | 2.2 | 4.4 | 107% |
+| An ordinary sRGB panel | 2.3 | 1.6 | 3.3 | 116% |
+| Narrower than sRGB | 4.6 | 3.4 | 3.5 | 135% |
+
+Balanced is never far out in any of them, which is why I'd start there. If you want a little less, 115 is a good number to try.
+
+You can check by eye. Put the same photo on the DDS and on a phone set to its natural or standard colour mode, at about the same brightness, and see which strength matches best.
 
 Greys don't move at any strength, so this doesn't change brightness or white balance.
 

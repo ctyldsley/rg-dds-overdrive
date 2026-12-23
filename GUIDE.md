@@ -101,7 +101,7 @@ Swipe down twice from the top of the screen for Quick Settings.
 **Colour** steps through three strengths each time you tap it:
 
 - *Anbernic* is how the DDS ships, with colours pushed 50% past normal.
-- *Balanced* is close to the colours the game asked for. Try this one first if the screen looks too much.
+- *Balanced* takes half of that push away. It's my best guess at the right amount, so try this one first if the screen looks too much.
 - *Natural* is softer again.
 
 Colour starts on *Anbernic*, so nothing changes until you tap it. You can still use Night Light and the Warm and Cool options in Settings at the same time. There's more on what each one does in [docs/colour.md](docs/colour.md).

@@ -44,7 +44,7 @@ The percentage is how far colours are pushed away from grey, so 100% leaves them
 
 It works alongside Night Light and the tint options in **Settings > Display > Colors & contrast**, and with Overdrive on or off.
 
-This undoes a boost, it isn't a calibration. I've got no way of measuring what the panel really shows. [docs/colour.md](docs/colour.md) has the full table, why Balanced is the closest, and a one-line fix for people who don't want to root.
+This undoes a boost, it isn't a calibration. I've got no way of measuring what the panel really shows. [docs/colour.md](docs/colour.md) has the full table, why I'd start with Balanced, and a one-line fix for people who don't want to root.
 
 ## What overdrive costs
 
