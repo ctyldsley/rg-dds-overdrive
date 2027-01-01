@@ -1,15 +1,48 @@
-# RG DDS display fixes
+<h1 align="center">RG DDS display fixes</h1>
+
+<p align="center"><b>Less ghosting, calmer colours - on both screens, in every app.</b></p>
+
+<p align="center">
+<a href="GUIDE.md"><img src="docs/pictures/install.svg" alt="Install it" height="44"></a>&nbsp;
+<a href="https://ko-fi.com/ctyldsley"><img src="docs/pictures/coffee.svg" alt="Buy me a coffee on Ko-fi" height="44"></a>
+<!-- SPONSOR, show once GitHub has approved it: &nbsp;<a href="https://github.com/sponsors/ctyldsley"><img src="docs/pictures/sponsor.svg" alt="Sponsor on GitHub" height="44"></a> -->
+</p>
+
+<p align="center">
+<a href="GUIDE.md">Step-by-step guide</a> ·
+<a href="https://github.com/ctyldsley/rg-dds-overdrive/releases/latest">Download</a> ·
+<a href="#what-overdrive-does">Overdrive</a> ·
+<a href="#what-the-colour-tile-does">Colour</a> ·
+<a href="#install">Install</a> ·
+<a href="#firmware-updates">Firmware updates</a> ·
+<a href="#if-something-goes-wrong">If something goes wrong</a>
+</p>
 
 Two things let the Anbernic RG DDS's screens down. Anything that moves leaves a trail of ghost copies behind it, and the colours are pushed so hard that bright reds and yellows lose their detail.
 
 This fixes the first one and gives you control over the second, everywhere on the device. It's a Magisk module that works inside Android's own compositor, so it covers every app and emulator with no per-game shaders to set up, and it doesn't add a frame of input lag.
 
-- **Overdrive** for the ghosting. On my unit, grey-to-grey transitions went from 24-40 ms down to 8-13 ms. One refresh at 60 Hz is 16.7 ms, so they now finish inside a single frame instead of smearing across two or three.
-- **Colour strength** for the oversaturation. The firmware boosts colours by 50%, and a tile lets you turn that down.
+**It's free.** You bring the DDS.
+
+## Why you'd want it
+
+<table>
+<tr>
+<td width="50%" align="center"><b>24-40 ms → 8-13 ms</b><br>Grey-to-grey transitions on my unit, so they finish inside a single 60 Hz frame instead of smearing across two or three</td>
+<td width="50%" align="center"><b>150% → your choice</b><br>The firmware boosts colours by 50%. A tile steps it down to Balanced, Mild or Natural</td>
+</tr>
+<tr>
+<td align="center"><b>No added lag</b><br>The frame is corrected in place and goes out in the same refresh it always would have</td>
+<td align="center"><b>Every app</b><br>It works in Android's compositor, so emulators, menus and video all get it with nothing to set up per game</td>
+</tr>
+</table>
 
 **New to this? Start with the [step-by-step guide](GUIDE.md).** It assumes no experience with rooting or `adb`, and a setup tool for Windows does most of the work. It also covers [what to do when a firmware update comes out](GUIDE.md#when-a-firmware-update-comes-out).
 
 It needs root. It's been tested on one device, on firmware V1.5.25 and V1.6.27. Treat it as early work - the measurements are good, but I'd like more people to try it and report back.
+
+> [!WARNING]
+> **You do this at your own risk.** Rooting and replacing part of the system software can wipe your device, end its warranty or, if it goes badly wrong, stop it working altogether. Copy off anything you'd miss first, and read the [small print](#the-small-print).
 
 ## What overdrive does
 
@@ -201,6 +234,19 @@ Measurements and tables from other units are the most useful thing right now.
 
 I'd also like to see this end up somewhere better than a Magisk module. Built into a custom ROM's compositor it wouldn't need the preload trick at all, so if you work on GammaOS or anything similar for this device, [docs/findings.md](docs/findings.md) has what you'd need to know and I'm happy to help.
 
+## Saying thanks
+
+If it's made your DDS nicer to look at, even one coffee helps. Telling me [what works and what doesn't](https://github.com/ctyldsley/rg-dds-overdrive/issues) helps just as much - measurements from other units especially.
+
+<a href="https://ko-fi.com/ctyldsley"><img src="docs/pictures/coffee.svg" alt="Buy me a coffee on Ko-fi" height="44"></a>
+<!-- SPONSOR, show once GitHub has approved it: &nbsp;<a href="https://github.com/sponsors/ctyldsley"><img src="docs/pictures/sponsor.svg" alt="Sponsor on GitHub" height="44"></a> -->
+
+## The small print
+
+- **At your own risk.** This comes as it is, with no warranty of any kind. Rooting and modifying system software can wipe your device, end its warranty or, if it goes badly wrong, stop it working altogether. Copy off anything you'd miss first.
+- **Not official.** This is a fan-made project. It isn't made, approved or supported by Anbernic. Please don't ask them for help with it.
+- **Free of charge.** You never have to pay for this. If someone's charging you for it, you can get it here for nothing. Coffees are a thank you, and they don't buy extra features or support.
+
 ## Licence
 
-MIT - see [LICENSE](LICENSE). Not affiliated with Anbernic.
+Copyright (c) 2026 ctyldsley. GPL v3 - see [LICENSE](LICENSE). Releases up to v0.3.1 were published under the MIT licence. Not affiliated with Anbernic.
