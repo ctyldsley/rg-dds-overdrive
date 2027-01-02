@@ -96,7 +96,12 @@ Swipe down twice from the top of the screen for Quick Settings.
 
 ![The Colour and Overdrive tiles](docs/img/tiles.png)
 
-**Overdrive** switches the ghosting fix on and off. It works straight away.
+**Overdrive** steps through four settings each time you tap it:
+
+- *Strong* is the default and removes the most ghosting.
+- *Medium* is gentler. Try this first if you see pale outlines around moving characters.
+- *Light* is gentler again, and leaves a bit more ghosting behind.
+- *Off* turns it off completely.
 
 **Colour** steps through four strengths each time you tap it:
 

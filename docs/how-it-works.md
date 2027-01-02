@@ -56,6 +56,8 @@ The corrected frame then goes to the display in the refresh it was always going 
 
 "Previous" is always the frame as the app meant it, not the corrected version. Feeding corrected frames back in would compound the overshoot.
 
+That has a cost. The shader assumes every pixel reached its last target, and after a single frame some haven't. When a thin dark outline crosses a light background, the pixel is still on its way down when it's told to come back up, so the full correction overshoots and leaves a pale outline. The Light and Medium steps on the tile reduce that by scaling the correction down. The proper fix would be to track where each pixel really got to, which isn't built yet.
+
 ## Not leaving an overshoot on screen
 
 If something moves and then stops, the last frame drawn is a corrected one, with pixels pushed past their targets. Android doesn't draw another frame until something changes, so that overshoot would just sit there.

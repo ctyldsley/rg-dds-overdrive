@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.0
+
+- The Overdrive tile now has three strengths, **Light**, **Medium** and **Strong**, as well as Off. If you see pale outlines around moving characters ([#1](https://github.com/ctyldsley/rg-dds-overdrive/issues/1)), step it down.
+- Strong is the same as before and is still the default, so nothing changes until you tap the tile.
+- The overdrive library itself hasn't changed. If you already have v0.3.0 or v0.3.1, you only need to install the new `ddsod-tile.apk`.
+
 ## v0.3.1
 
 - The Colour tile has a fourth step, **Mild** (110%), between Balanced and Natural. It's the same boost standard Android uses.

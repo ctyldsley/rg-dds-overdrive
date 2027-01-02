@@ -55,7 +55,7 @@ It needs root. It's been tested on one device, on firmware V1.5.25 and V1.6.27. 
 | Black to white | 13 ms | no change |
 | White to black | 26 ms | no change |
 
-Times are to 90% of the new level. I filmed a test pattern with a phone in slow motion, with half the screen corrected and the other half left alone in the same shot, then tracked the brightness of each band frame by frame. A phone camera isn't lab equipment and the figures move by a few milliseconds from clip to clip, so read these as a fair before and after, not as certified figures. Both columns come from the same split-screen clips, which is why the black and white rows differ a little from the stock measurements in [docs/findings.md](docs/findings.md).
+These are for the Strong setting, which is the default. Times are to 90% of the new level. I filmed a test pattern with a phone in slow motion, with half the screen corrected and the other half left alone in the same shot, then tracked the brightness of each band frame by frame. A phone camera isn't lab equipment and the figures move by a few milliseconds from clip to clip, so read these as a fair before and after, not as certified figures. Both columns come from the same split-screen clips, which is why the black and white rows differ a little from the stock measurements in [docs/findings.md](docs/findings.md).
 
 The correction comes from a table measured on the panel itself - for every pair of start and end levels, the value that lands the pixel on target after exactly one frame. The dark grey to mid grey step overshot by about 3% on film. Nothing else overshot or undershot by more than the uncorrected half of the screen did.
 
@@ -107,7 +107,7 @@ You need an RG DDS on firmware **V1.5.25** or **V1.6.27**, and a computer.
 
 **Already rooted with Magisk?** The module and the tile app are inside the setup zip:
 
-1. In Magisk go to **Modules > Install from storage**, pick `rg-dds-overdrive-v0.3.1.zip` and restart.
+1. In Magisk go to **Modules > Install from storage**, pick `rg-dds-overdrive-v0.4.0.zip` and restart.
 2. Install `ddsod-tile.apk`, then edit your Quick Settings and add **Overdrive** and **Colour**.
 3. In Magisk tap **Superuser**, then **+**, and tick **DDS Display**. Magisk doesn't ask by itself any more, so the tiles can't do anything until you've done this.
 
@@ -119,7 +119,7 @@ Nothing of Anbernic's is in the download. The setup tool fetches the stock image
 
 ## Using it
 
-The **Overdrive** tile switches it on and off. It takes effect within half a second and doesn't need a reboot. Off means the display goes back to its normal path, so there's no GPU or battery cost while it's off. The **Colour** tile steps through the three strengths above.
+The **Overdrive** tile steps through Off, Light, Medium and Strong. Strong is the default. On and off take effect within half a second, a change of strength takes about a second while the screen is moving, and neither needs a reboot. Off means the display goes back to its normal path, so there's no GPU or battery cost while it's off. The **Colour** tile steps through the four strengths above.
 
 Everything is controlled by system properties, if you'd rather use a terminal (`su -c setprop <name> <value>`):
 
@@ -134,7 +134,18 @@ Everything is controlled by system properties, if you'd rather use a terminal (`
 
 ## Tuning
 
-You shouldn't need to. The defaults are what I measured and then checked on film. If your panel behaves differently, there are two strength settings that scale how far the table pushes: `100` is the table as measured, `0` is no correction.
+If you see pale or bright outlines around moving characters, tap the **Overdrive** tile down to Medium or Light. Strong gives the least ghosting when a pixel changes and then stays put, but it can overshoot on thin outlines that pass over a pixel for a single frame. The panel hasn't finished darkening when the next correction arrives, so the push back up is too big.
+
+| Tile | `rise` | `fall` | A black outline crossing light grey (192) for one frame: the next frame lands at |
+|---|---|---|---|
+| Off | - | - | 151, a dark trail |
+| Light | 40 | 60 | 178, a fainter trail |
+| Medium | 70 | 90 | 201, close to right |
+| Strong | 100 | 115 | 229, a pale outline |
+
+The last column is calculated from my panel measurements. I've only filmed Strong so far.
+
+You can also set the two strengths yourself: `100` is the table as measured, `0` is no correction. The tile shows *Custom* if they don't match one of its steps.
 
 If you see bright fringes on moving edges, lower `persist.ddsod.rise`. If you still see dark trails, raise `persist.ddsod.fall`. Changes are picked up within about a second while the screen is moving.
 
